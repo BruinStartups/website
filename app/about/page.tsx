@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero";
 import { PlaceholderImage } from "@/components/placeholder-image";
 import { CtaSection, LightButton, OutlineButton } from "@/components/cta-section";
+import { basePath } from "@/lib/base-path";
 
 const team = [
 	{ name: "Rehan Nagabandi", role: "President" },
@@ -18,7 +19,7 @@ export default function About() {
 		<>
 			<Hero
 				image={{
-					src: "/ucla-field.jpg",
+					src: `${basePath}/ucla-field.jpg`,
 					alt: "UCLA campus field",
 				}}
 				heading="Building UCLA's community of student founders."

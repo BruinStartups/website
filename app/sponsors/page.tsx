@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Hero } from "@/components/hero";
 import { CtaSection, LightButton } from "@/components/cta-section";
+import { basePath } from "@/lib/base-path";
 
 const whyPartner = [
 	{
@@ -108,7 +109,7 @@ export default function Sponsors() {
 		<>
 			<Hero
 				image={{
-					src: "/ucla-anderson.jpg",
+					src: `${basePath}/ucla-anderson.jpg`,
 					alt: "UCLA Anderson School of Management",
 				}}
 				heading="Invest in the next generation of UCLA founders."

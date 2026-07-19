@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { basePath } from "@/lib/base-path";
 
 const columns = [
   {
@@ -31,9 +33,11 @@ export function Footer() {
     <footer className="bg-dark-2 px-6 pt-16 pb-8 text-dark-text sm:px-10">
       <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 sm:gap-10">
         <div className="col-span-2 sm:col-span-1">
-          <img
-            src="/textmark-split.svg"
+          <Image
+            src={`${basePath}/textmark-split.svg`}
             alt="Bruin Startups"
+            width={200}
+            height={28}
             className="mb-3.5 h-8 w-auto max-w-full brightness-0 invert"
           />
           <p className="max-w-[280px] text-[13.5px] leading-relaxed text-dark-text-strong">

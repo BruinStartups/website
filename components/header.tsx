@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { basePath } from "@/lib/base-path";
 
 const navLinks = [
   { href: "/about", label: "About" },
@@ -34,7 +36,13 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-bg/94 backdrop-blur-sm">
       <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-6 py-5 sm:px-10">
         <Link href="/" className="flex items-center">
-          <img src="/textmark-split.svg" alt="Bruin Startups" className="h-9 w-auto" />
+          <Image
+            src={`${basePath}/textmark-split.svg`}
+            alt="Bruin Startups"
+            width={200}
+            height={28}
+            className="h-9 w-auto"
+          />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">

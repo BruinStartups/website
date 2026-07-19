@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Hero } from "@/components/hero";
 import { PlaceholderImage } from "@/components/placeholder-image";
 import { CtaSection, LightButton, OutlineButton } from "@/components/cta-section";
+import { basePath } from "@/lib/base-path";
 
 const facts = [
 	{ stat: "All Majors", label: "Open to every field of study" },
@@ -63,7 +64,7 @@ export default function Home() {
 		<>
 			<Hero
 				image={{
-					src: "/ucla-bkgd.jpg",
+					src: `${basePath}/ucla-bkgd.jpg`,
 					alt: "UCLA campus",
 				}}
 				heading="UCLA's community of student founders and builders."
