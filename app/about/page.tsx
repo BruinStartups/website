@@ -6,9 +6,11 @@ const team = [
 	{ name: "Rehan Nagabandi", role: "President" },
 	{ name: "Rizwaan Bana", role: "Executive Vice President" },
 	{ name: "Member Name", role: "Vice President of Operations" },
-	{ name: "Member Name", role: "Vice President of Growth & Community" },
+	{ name: "Jaya Jost", role: "Vice President of Growth & Community" },
 	{ name: "Member Name", role: "Vice President of Corporate Relations" },
 	{ name: "Member Name", role: "Vice President of Finance" },
+	{ name: "Member Name", role: "Vice President of Professional Development" },
+	{ name: "Member Name", role: "Vice President of Recruitment" },
 ];
 
 export default function About() {
