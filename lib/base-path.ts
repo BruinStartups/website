@@ -1,1 +1,1 @@
-export const basePath = "/website";
+export const basePath = process.env.NODE_ENV === "production" ? "/website" : "";

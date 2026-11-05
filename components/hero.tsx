@@ -1,6 +1,12 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { PlaceholderImage } from "./placeholder-image";
 import { Photo } from "./photo";
+
+const MAX_PARALLAX = 50;
+const MAX_ZOOM = 0.08;
 
 export function Hero({
   photoLabel,
@@ -15,18 +21,44 @@ export function Hero({
   heading: React.ReactNode;
   headingClassName?: string;
 }) {
+  const [offset, setOffset] = useState(0);
+  const [zoom, setZoom] = useState(0);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduceMotion) return;
+
+    function onScroll() {
+      const y = window.scrollY;
+      setOffset(Math.max(-MAX_PARALLAX, Math.min(MAX_PARALLAX, y * 0.15)));
+      setZoom(Math.min(MAX_ZOOM, y * 0.0002));
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <section className="relative">
       {image ? (
         <div className="relative aspect-[4/5] overflow-hidden bg-surface sm:aspect-[16/9] lg:aspect-[16/6.3]">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+          <div
+            className="absolute -inset-x-0 -top-[15%] -bottom-[15%]"
+            style={{
+              transform: `translate3d(0, ${offset}px, 0) scale(${1 + zoom})`,
+            }}
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       ) : photo ? (
         <Photo
@@ -42,15 +74,22 @@ export function Hero({
         />
       )}
       <div
+        className="absolute inset-x-0 top-0 h-36 sm:h-44"
+        style={{
+          backgroundImage:
+            "linear-gradient(180deg, color-mix(in oklch, var(--navy) 78%, transparent) 0%, color-mix(in oklch, var(--navy) 32%, transparent) 55%, transparent 100%)",
+        }}
+      />
+      <div
         className="absolute inset-0 flex flex-col justify-end px-6 pb-10 sm:px-10 sm:pb-14"
         style={{
           backgroundImage:
-            "linear-gradient(180deg, color-mix(in oklch, var(--navy) 5%, transparent) 0%, color-mix(in oklch, var(--navy) 78%, transparent) 100%)",
+            "linear-gradient(180deg, color-mix(in oklch, var(--navy) 8%, transparent) 0%, color-mix(in oklch, var(--navy) 85%, transparent) 100%)",
         }}
       >
         <div className="mx-auto w-full max-w-[1280px]">
           <h1
-            className={`max-w-[880px] text-pretty font-serif font-normal tracking-tight text-bg ${headingClassName}`}
+            className={`animate-fade-in-up max-w-[880px] text-pretty font-serif font-normal tracking-tight text-bg ${headingClassName}`}
           >
             {heading}
           </h1>

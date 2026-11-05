@@ -2,35 +2,14 @@ import Link from "next/link";
 import { Hero } from "@/components/hero";
 import { PlaceholderImage } from "@/components/placeholder-image";
 import { CtaSection, LightButton, OutlineButton } from "@/components/cta-section";
+import { Reveal } from "@/components/reveal";
 import { basePath } from "@/lib/base-path";
-
-const facts = [
-	{ stat: "All Majors", label: "Open to every field of study" },
-	{ stat: "6 Programs", label: "Workshops to founder resources" },
-	{ stat: "Every Quarter", label: "New cohorts, events, and projects" },
-	{ stat: "Student-Run", label: "Built and led entirely by Bruins" },
-];
-
-const sponsorLogos = [
-	"PARTNER CO.",
-	"VENTURE GRP",
-	"STUDIO X",
-	"CAPITAL & CO",
-	"BUILD LABS",
-	"NORTH PEAK",
-	"ATLAS FUND",
-	"FORGE VC",
-	"SIGNAL CO",
-	"LUMEN GRP",
-	"APEX LABS",
-	"RANGE CAP",
-];
 
 const events = [
 	{
 		date: "Sep 24",
 		title: "Fall Kickoff Mixer",
-		body: "Meet the Bruin Startups community and explore this quarter's programming.",
+		body: "Meet the Bruin Startups network and explore this quarter's programming.",
 	},
 	{
 		date: "Oct 15",
@@ -40,22 +19,40 @@ const events = [
 	{
 		date: "Nov 12",
 		title: "Pitch Night Showcase",
-		body: "Member teams present their startups to a panel of mentors and guests.",
+		body: "Teams from across the network present their startups to a panel of mentors and guests.",
 	},
 ];
 
 const startups = [
 	{
 		name: "Startup One",
-		body: "A member-built venture tackling a real problem, born out of a Bruin Startups project.",
+		body: "A venture tackling a real problem, born out of a Bruin Startups project.",
 	},
 	{
 		name: "Startup Two",
-		body: "Founded by members who met through the club's collaborative project track.",
+		body: "Founded by two students who met through founder matching.",
 	},
 	{
 		name: "Startup Three",
 		body: "Launched after incubating through Bruin Startups mentorship and showcase events.",
+	},
+];
+
+const offerings = [
+	{
+		title: "The Directory",
+		body: "A searchable directory of UCLA's people, startups, and open opportunities, built to help you find exactly who or what you're looking for.",
+		href: "/network",
+	},
+	{
+		title: "The Network",
+		body: "Every UCLA student, founder, organization, and startup belongs here, whether you're building today or just getting curious. No application required.",
+		href: "/network#join",
+	},
+	{
+		title: "Fall Intern Class",
+		body: "A selective, quarter-long program each fall for students who want hands-on experience running the organization.",
+		href: "/intern",
 	},
 ];
 
@@ -67,141 +64,129 @@ export default function Home() {
 					src: `${basePath}/ucla-bkgd.jpg`,
 					alt: "UCLA campus",
 				}}
-				heading="UCLA's community of student founders and builders."
+				heading="The network for every UCLA founder, builder, and startup."
 			/>
 
-			<section className="border-b border-border">
-				<div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-6 gap-y-8 px-6 py-10 sm:grid-cols-4 sm:px-10 sm:py-12">
-					{facts.map((f) => (
-						<div key={f.stat} className="border-border pr-6 sm:border-r sm:last:border-r-0">
-							<div className="mb-1.5 text-[22px] font-bold tracking-[-0.005em] text-ink sm:text-[26px]">
-								{f.stat}
-							</div>
-							<div className="text-[13px] text-ink-faint">{f.label}</div>
-						</div>
-					))}
-				</div>
-			</section>
-
 			<section className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-6 py-16 sm:px-10 sm:py-25 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-				<PlaceholderImage
-					label="photo: club general meeting"
-					className="aspect-square"
-				/>
-				<div>
+				<Reveal>
+					<PlaceholderImage
+						label="photo: general meeting"
+						className="aspect-square"
+					/>
+				</Reveal>
+				<Reveal delay={120}>
 					<h2 className="mb-5 text-pretty text-[26px] font-serif font-normal tracking-tight text-ink sm:text-[30px]">
-						A community of founders, builders, and innovators.
+						One network, every Bruin building something.
 					</h2>
-					<p className="text-base leading-relaxed text-ink-secondary">
-						Bruin Startups exists to build a community of student founders,
-						builders, designers, engineers, and innovators at UCLA. We&apos;re
-						open to students of every major and every experience level,
-						whether you&apos;re on your third startup or exploring
-						entrepreneurship for the first time.
+					<p className="mb-6.5 text-base leading-relaxed text-ink-secondary">
+						Bruin Startups exists to connect every UCLA student, founder,
+						organization, and startup, whether you already exist or just want
+						to. There&apos;s no application to join the network. Founder
+						matching, programs, and mentorship give that network one place to
+						find each other and build.
 					</p>
-				</div>
+					<Link
+						href="/network"
+						className="group inline-flex items-center gap-1 border-b border-ink pb-0.5 text-[14.5px] font-bold text-ink transition-colors hover:border-accent hover:text-accent"
+					>
+						Explore the network
+						<span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+							→
+						</span>
+					</Link>
+				</Reveal>
 			</section>
 
 			<section className="bg-surface">
-				<div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-6 py-16 sm:px-10 sm:py-25 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-					<div className="order-2 lg:order-1">
-						<h2 className="mb-5 text-pretty text-[26px] font-serif font-normal tracking-tight text-ink sm:text-[30px]">
-							Six programs, one path from idea to launch.
+				<div className="mx-auto max-w-[1280px] px-6 py-16 sm:px-10 sm:py-25">
+					<Reveal className="mb-10 border-b border-border pb-5">
+						<h2 className="text-2xl font-serif font-normal tracking-tight text-ink">
+							What the network gives you
 						</h2>
-						<p className="mb-6.5 text-base leading-relaxed text-ink-secondary">
-							Workshops, showcases, mentorship, speaker events, collaborative
-							projects, and founder resources, all built to move members
-							from curiosity to company.
-						</p>
-						<Link
-							href="/programs"
-							className="border-b border-ink pb-0.5 text-[14.5px] font-bold text-ink"
-						>
-							Explore all programs →
-						</Link>
-					</div>
-					<PlaceholderImage
-						label="photo: workshop in progress"
-						className="order-1 aspect-square lg:order-2"
-					/>
-				</div>
-			</section>
-
-			<section className="mx-auto max-w-[1280px] px-6 py-16 sm:px-10 sm:py-25">
-				<div className="mb-10 flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-5">
-					<h2 className="text-2xl font-serif font-normal tracking-tight text-ink">
-						Upcoming events
-					</h2>
-					<Link href="/events" className="text-sm font-bold text-ink-muted">
-						Full calendar →
-					</Link>
-				</div>
-				<div className="flex flex-col">
-					{events.map((e) => (
-						<div
-							key={e.title}
-							className="grid grid-cols-[80px_1fr] items-start gap-4 border-b border-border py-6 sm:grid-cols-[110px_1fr] sm:items-center sm:gap-6"
-						>
-							<div className="text-[13px] font-bold tracking-wider text-ink-faint uppercase">
-								{e.date}
-							</div>
-							<div>
-								<h3 className="mb-1.25 text-[17px] font-serif font-normal tracking-tight text-ink">
-									{e.title}
-								</h3>
-								<p className="text-sm leading-relaxed text-ink-muted">
-									{e.body}
-								</p>
-							</div>
-						</div>
-					))}
-				</div>
-			</section>
-
-			<section className="bg-surface py-16 sm:py-20">
-				<div className="mx-auto max-w-[1280px] px-6 sm:px-10">
-					<div className="mb-9 text-center text-[13px] font-semibold text-ink-muted">
-						Backed by partners who invest in student founders
-					</div>
-					<div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-						{sponsorLogos.map((name) => (
-							<div
-								key={name}
-								className="flex aspect-[2.4/1] items-center justify-center border border-border bg-bg transition-colors hover:border-border-strong"
-							>
-								<span className="font-mono text-[11.5px] font-semibold tracking-wide text-ink-muted">
-									{name}
-								</span>
-							</div>
+					</Reveal>
+					<div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-3">
+						{offerings.map((o, i) => (
+							<Reveal key={o.title} delay={i * 90}>
+								<Link href={o.href} className="group block">
+									<h3 className="mb-2 text-lg font-serif font-normal tracking-tight text-ink transition-colors group-hover:text-accent">
+										{o.title}
+									</h3>
+									<p className="text-[14.5px] leading-relaxed text-ink-secondary">
+										{o.body}
+									</p>
+								</Link>
+							</Reveal>
 						))}
 					</div>
 				</div>
 			</section>
 
 			<section className="mx-auto max-w-[1280px] px-6 py-16 sm:px-10 sm:py-25">
-				<div className="mb-10 flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-5">
+				<Reveal className="mb-10 border-b border-border pb-5">
 					<h2 className="text-2xl font-serif font-normal tracking-tight text-ink">
-						Startups built by Bruins
+						Upcoming events
 					</h2>
-					<Link href="/portfolio" className="text-sm font-bold text-ink-muted">
-						See the portfolio →
-					</Link>
+				</Reveal>
+				<div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-3">
+					{events.map((e, i) => {
+						const [month, day] = e.date.split(" ");
+						return (
+							<Reveal key={e.title} delay={i * 90}>
+								<div className="block h-full bg-bg">
+									<PlaceholderImage
+										label="event photo"
+										className="aspect-[16/10] border-b border-border"
+									/>
+									<div className="px-6 py-6">
+										<div className="mb-4 flex items-baseline justify-between gap-3 border-b border-border pb-4">
+											<span className="flex items-baseline gap-1.5 font-serif text-[22px] leading-none tracking-tight text-ink">
+												{day}
+												<span className="font-sans text-[11px] font-semibold tracking-wider text-ink-faint uppercase">
+													{month}
+												</span>
+											</span>
+										</div>
+										<h3 className="mb-2 text-[17px] font-serif font-normal tracking-tight text-ink">
+											{e.title}
+										</h3>
+										<p className="text-[13.5px] leading-relaxed text-ink-muted">
+											{e.body}
+										</p>
+									</div>
+								</div>
+							</Reveal>
+						);
+					})}
 				</div>
-				<div className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-					{startups.map((v) => (
-						<div key={v.name} className="group border-t border-border pt-5">
-							<PlaceholderImage
-								label="product shot"
-								className="mb-4.5 aspect-[16/10] transition-opacity group-hover:opacity-80"
-							/>
-							<h3 className="mb-1.5 text-base font-serif font-normal tracking-tight text-ink">
-								{v.name}
-							</h3>
-							<p className="text-[13.5px] leading-relaxed text-ink-muted">
-								{v.body}
-							</p>
-						</div>
-					))}
+			</section>
+
+			<section className="bg-surface">
+				<div className="mx-auto max-w-[1280px] px-6 py-16 sm:px-10 sm:py-25">
+					<Reveal className="mb-10 border-b border-border pb-5">
+						<h2 className="text-2xl font-serif font-normal tracking-tight text-ink">
+							Startups built by Bruins
+						</h2>
+					</Reveal>
+					<div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+						{startups.map((v, i) => (
+							<Reveal key={v.name} delay={i * 100}>
+								<div className="block h-full bg-bg">
+									<PlaceholderImage
+										label="product shot"
+										className="aspect-[16/10] border-b border-border"
+									/>
+									<div className="px-6 py-6">
+										<h3 className="mb-2 text-base font-serif font-normal tracking-tight text-ink">
+											{v.name}
+										</h3>
+										<p className="text-[13.5px] leading-relaxed text-ink-muted">
+											{v.body}
+										</p>
+									</div>
+								</div>
+							</Reveal>
+						))}
+					</div>
 				</div>
 			</section>
 
@@ -210,7 +195,7 @@ export default function Home() {
 				description="Whether you're a UCLA student ready to start something, or a company looking to invest in tomorrow's founders, there's a place for you here."
 				actions={
 					<>
-						<LightButton href="/join">Join the Club</LightButton>
+						<LightButton href="/network#join">Join the Network</LightButton>
 						<OutlineButton href="/sponsors">Become a Partner</OutlineButton>
 					</>
 				}

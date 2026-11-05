@@ -19,7 +19,7 @@ const libreCaslonText = Libre_Caslon_Text({
 export const metadata: Metadata = {
 	title: "Bruin Startups",
 	description:
-		"UCLA's community of student founders, builders, and innovators.",
+		"The network connecting every UCLA student, founder, organization, and startup.",
 };
 
 export default function RootLayout({

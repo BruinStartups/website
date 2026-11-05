@@ -26,7 +26,7 @@ export default async function BlogPost({
 
 	return (
 		<>
-			<article className="mx-auto max-w-[760px] px-6 pt-16 pb-16 sm:px-10 sm:pt-22 sm:pb-20">
+			<article className="mx-auto max-w-[760px] px-6 pt-28 pb-16 sm:px-10 sm:pt-32 sm:pb-20">
 				<Link
 					href="/blog"
 					className="mb-8 inline-block text-[13px] font-semibold text-ink-faint hover:text-ink"

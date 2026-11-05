@@ -37,7 +37,7 @@ const tiers = [
 	{
 		name: "Community",
 		featured: false,
-		desc: "For companies looking to support the club and meet our members.",
+		desc: "For companies looking to support Bruin Startups and meet our members.",
 		perks: ["Logo on website", "Newsletter mention", "Event invitations"],
 	},
 	{
@@ -85,25 +85,6 @@ const testimonials = [
 	},
 ];
 
-const impact = [
-	{
-		n: "01",
-		body: "Fund workshops and skill-building sessions that give members real, practical founder skills.",
-	},
-	{
-		n: "02",
-		body: "Bring mentors, operators, and speakers directly into the room with student founders.",
-	},
-	{
-		n: "03",
-		body: "Support startup showcases where member ventures pitch to investors and partners.",
-	},
-	{
-		n: "04",
-		body: "Provide founder resources, funding guides, templates, tools, that lower the barrier to starting.",
-	},
-];
-
 export default function Sponsors() {
 	return (
 		<>
@@ -119,9 +100,9 @@ export default function Sponsors() {
 			<section className="mx-auto max-w-[1280px] px-6 pt-16 sm:px-10 sm:pt-20">
 				<p className="mb-8 max-w-[720px] text-[17px] leading-relaxed text-ink-secondary">
 					Bruin Startups partners with companies, VC firms, and alumni to
-					bring resources, mentorship, and opportunity to UCLA&apos;s most
-					ambitious student builders. Partnering gets your brand in front of
-					a highly-engaged, entrepreneurial student audience.
+					bring resources, mentorship, and opportunity to UCLA&apos;s entire
+					network of founders and builders. Partnering gets your brand in
+					front of a highly-engaged, entrepreneurial student audience.
 				</p>
 				<Link
 					href="/contact"
@@ -235,27 +216,6 @@ export default function Sponsors() {
 							</div>
 						))}
 					</div>
-				</div>
-			</section>
-
-			<section className="mx-auto max-w-[1280px] px-6 py-16 sm:px-10 sm:py-25">
-				<h2 className="mb-11 border-b border-border pb-5 text-[28px] font-serif font-normal tracking-tight text-ink">
-					What your partnership makes possible.
-				</h2>
-				<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-					{impact.map((i) => (
-						<div
-							key={i.n}
-							className="flex gap-5 border-t border-border py-6"
-						>
-							<div className="w-9 flex-none text-lg font-bold text-ink-faint">
-								{i.n}
-							</div>
-							<p className="text-[15px] leading-relaxed text-ink-secondary">
-								{i.body}
-							</p>
-						</div>
-					))}
 				</div>
 			</section>
 

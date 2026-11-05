@@ -1,5 +1,7 @@
+import { Hero } from "@/components/hero";
 import { PreventDefaultForm } from "@/components/prevent-default-form";
 import { Label, TextInput, TextArea, Select } from "@/components/form-field";
+import { basePath } from "@/lib/base-path";
 
 const contacts = [
 	{
@@ -21,14 +23,20 @@ const contacts = [
 
 export default function Contact() {
 	return (
+		<>
+		<Hero
+			image={{
+				src: `${basePath}/ucla-field.jpg`,
+				alt: "UCLA campus field",
+			}}
+			heading="Get in touch."
+		/>
+
 		<section className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-6 pt-16 pb-16 sm:px-10 sm:pt-22 sm:pb-22.5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
 			<div>
-				<h1 className="mb-5 text-pretty text-[28px] leading-[1.2] font-serif font-normal tracking-tight text-ink sm:text-[36px] sm:leading-[1.15]">
-					Get in touch.
-				</h1>
 				<p className="mb-10 text-base leading-relaxed text-ink-secondary">
-					Questions about membership, programming, or partnerships. We&apos;d
-					love to hear from you.
+					Questions about the network, our programs, the intern class, or
+					partnerships. We&apos;d love to hear from you.
 				</p>
 
 				<div className="flex flex-col gap-6">
@@ -64,7 +72,8 @@ export default function Contact() {
 					<div>
 						<Label>I&apos;m reaching out about</Label>
 						<Select>
-							<option>Membership</option>
+							<option>Joining the Network</option>
+							<option>Fall Intern Class</option>
 							<option>Corporate Partnership</option>
 							<option>Speaking / Mentorship</option>
 							<option>Press</option>
@@ -84,5 +93,6 @@ export default function Contact() {
 				</PreventDefaultForm>
 			</div>
 		</section>
+		</>
 	);
 }

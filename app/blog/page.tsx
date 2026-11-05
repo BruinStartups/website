@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { Hero } from "@/components/hero";
 import { PlaceholderImage } from "@/components/placeholder-image";
 import { CtaSection, LightButton } from "@/components/cta-section";
 import { getAllPosts, getFeaturedPost } from "@/lib/blog";
+import { basePath } from "@/lib/base-path";
 
 export default function Blog() {
 	const featured = getFeaturedPost();
@@ -9,14 +11,19 @@ export default function Blog() {
 
 	return (
 		<>
+			<Hero
+				image={{
+					src: `${basePath}/ucla-field.jpg`,
+					alt: "UCLA campus field",
+				}}
+				heading="Notes from the community."
+			/>
+
 			<section className="mx-auto max-w-[1280px] px-6 pt-16 pb-12 sm:px-10 sm:pt-22 sm:pb-15">
 				<div className="max-w-[700px]">
-					<h1 className="mb-5 text-pretty text-[32px] leading-[1.2] font-serif font-normal tracking-tight text-ink sm:text-[42px] sm:leading-[1.15]">
-						Notes from the community.
-					</h1>
 					<p className="text-[17px] leading-relaxed text-ink-secondary">
 						Recaps, founder interviews, and lessons from workshops, written
-						by members.
+						by the network.
 					</p>
 				</div>
 			</section>
