@@ -1,220 +1,116 @@
 @import "tailwindcss";
 
 :root {
-  --bg: oklch(0.945 0.016 75);
-  --surface: oklch(0.905 0.018 75);
-  --border: oklch(0.835 0.016 75);
-  --border-strong: oklch(0.76 0.017 75);
-  --ink: oklch(0.4 0.128 257.7);
-  --ink-secondary: oklch(0.44 0.1 258);
-  --ink-muted: oklch(0.5 0.07 258);
-  --ink-faint: oklch(0.54 0.05 258);
-  --dark: oklch(0.17 0.07 258);
-  --dark-2: oklch(0.14 0.06 258);
-  --dark-border: oklch(0.28 0.05 258);
-  --dark-text: oklch(0.65 0.015 258);
-  --dark-text-strong: oklch(0.72 0.012 258);
-  --dark-text-faint: oklch(0.42 0.012 258);
-  --accent: oklch(0.52 0.13 71);
-  --navy: oklch(0.4 0.11 258);
-  --ph-a: oklch(0.86 0.035 71);
-  --ph-b: oklch(0.91 0.022 71);
+	--paper: oklch(0.985 0.002 90);
+	--panel: oklch(0.955 0.003 90);
+	--line: oklch(0.89 0.004 90);
+	--line-strong: oklch(0.78 0.005 90);
+	--ink: oklch(0.2 0.02 262);
+	--ink-soft: oklch(0.4 0.02 262);
+	--ink-faint: oklch(0.58 0.015 262);
+	--accent: oklch(0.4 0.11 262);
+	--accent-deep: oklch(0.3 0.1 262);
+	--dark: oklch(0.19 0.015 262);
+	--placeholder: oklch(0.91 0.004 90);
+	--gold: oklch(0.85 0.17 95);
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-ink: var(--ink);
-  --color-ink-secondary: var(--ink-secondary);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
-  --color-dark: var(--dark);
-  --color-dark-2: var(--dark-2);
-  --color-dark-border: var(--dark-border);
-  --color-dark-text: var(--dark-text);
-  --color-dark-text-strong: var(--dark-text-strong);
-  --color-dark-text-faint: var(--dark-text-faint);
-  --color-accent: var(--accent);
-  --color-navy: var(--navy);
-  --color-ph-a: var(--ph-a);
-  --color-ph-b: var(--ph-b);
-  --font-sans: var(--font-public-sans);
-  --font-serif: var(--font-libre-caslon);
+	--color-paper: var(--paper);
+	--color-panel: var(--panel);
+	--color-line: var(--line);
+	--color-line-strong: var(--line-strong);
+	--color-ink: var(--ink);
+	--color-ink-soft: var(--ink-soft);
+	--color-ink-faint: var(--ink-faint);
+	--color-accent: var(--accent);
+	--color-accent-deep: var(--accent-deep);
+	--color-dark: var(--dark);
+	--color-placeholder: var(--placeholder);
+	--color-gold: var(--gold);
+	--font-sans: var(--font-inter);
+	--font-display: var(--font-source-serif);
 }
 
 @keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out both;
+	animation: fade-in-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+	html {
+		scroll-behavior: smooth;
+	}
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-  }
+	body {
+		margin: 0;
+		background: var(--paper);
+		color: var(--ink);
+	}
 
-  a {
-    text-decoration: none;
-    color: var(--ink-secondary);
-    transition: color 0.15s ease;
-  }
-  a:hover {
-    color: var(--ink);
-  }
+	a {
+		text-decoration: none;
+		color: inherit;
+		transition: color 0.15s ease;
+	}
 
-  button {
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease,
-      border-color 0.15s ease,
-      opacity 0.15s ease;
-  }
+	button {
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease,
+			border-color 0.15s ease,
+			opacity 0.15s ease;
+	}
 
-  input,
-  textarea,
-  select {
-    transition:
-      border-color 0.15s ease,
-      box-shadow 0.15s ease;
-  }
+	input,
+	textarea,
+	select {
+		transition:
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+	}
 
-  input::placeholder,
-  textarea::placeholder {
-    color: oklch(0.6 0.01 258);
-  }
+	input::placeholder,
+	textarea::placeholder {
+		color: var(--ink-faint);
+	}
 
-  input:focus,
-  textarea:focus,
-  select:focus {
-    outline: none;
-    border-color: var(--ink);
-    box-shadow: 0 0 0 3px oklch(0.4 0.128 257.7 / 0.1);
-  }
+	input:focus,
+	textarea:focus,
+	select:focus {
+		outline: none;
+		border-color: var(--accent);
+		box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 16%, transparent);
+	}
 
-  a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+	a:focus-visible,
+	button:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
 
-  ::selection {
-    background: oklch(0.62 0.09 71 / 0.3);
-  }
-}
-
-@layer components {
-  .blog-content p {
-    margin-bottom: 1.5rem;
-    color: var(--ink-secondary);
-    font-size: 16px;
-    line-height: 1.75;
-  }
-
-  .blog-content h2 {
-    margin-top: 2.75rem;
-    margin-bottom: 1rem;
-    font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-
-  .blog-content h3 {
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
-    font-family: var(--font-serif);
-    font-size: 18px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-
-  .blog-content ul,
-  .blog-content ol {
-    margin-bottom: 1.5rem;
-    padding-left: 1.25rem;
-    color: var(--ink-secondary);
-  }
-
-  .blog-content ul {
-    list-style-type: disc;
-  }
-
-  .blog-content ol {
-    list-style-type: decimal;
-  }
-
-  .blog-content li {
-    margin-bottom: 0.6rem;
-    font-size: 15px;
-    line-height: 1.7;
-  }
-
-  .blog-content li::marker {
-    color: var(--ink-faint);
-  }
-
-  .blog-content blockquote {
-    margin: 2rem 0;
-    border-left: 2px solid var(--ink);
-    padding-left: 1.25rem;
-    color: var(--ink-muted);
-    font-style: italic;
-  }
-
-  .blog-content strong {
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .blog-content a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .blog-content hr {
-    margin: 2.5rem 0;
-    border: none;
-    border-top: 1px solid var(--border);
-  }
-
-  .blog-content code {
-    background: var(--surface);
-    padding: 0.15em 0.4em;
-    font-size: 0.9em;
-  }
-
-  .blog-content > *:first-child {
-    margin-top: 0;
-  }
+	::selection {
+		background: color-mix(in oklch, var(--accent) 25%, transparent);
+	}
 }

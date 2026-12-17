@@ -1,25 +1,23 @@
 import type { Metadata } from "next";
-import { Public_Sans, Libre_Caslon_Text } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import "./globals.css";
 
-const publicSans = Public_Sans({
-	variable: "--font-public-sans",
+const inter = Inter({
+	variable: "--font-inter",
 	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
 });
 
-const libreCaslonText = Libre_Caslon_Text({
-	variable: "--font-libre-caslon",
+const sourceSerif = Source_Serif_4({
+	variable: "--font-source-serif",
 	subsets: ["latin"],
-	weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
 	title: "Bruin Startups",
 	description:
-		"The network connecting every UCLA student, founder, organization, and startup.",
+		"An exclusive community for UCLA's most driven founders, startups, and organizations.",
 };
 
 export default function RootLayout({
@@ -30,9 +28,9 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={`${publicSans.variable} ${libreCaslonText.variable} antialiased`}
+			className={`${inter.variable} ${sourceSerif.variable} antialiased`}
 		>
-			<body className="min-h-screen bg-bg font-sans text-ink">
+			<body className="min-h-screen bg-paper font-sans text-ink">
 				<Header />
 				{children}
 				<Footer />

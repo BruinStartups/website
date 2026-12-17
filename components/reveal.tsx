@@ -13,10 +13,19 @@ export function Reveal({
 }) {
 	const ref = useRef<HTMLDivElement>(null);
 	const [visible, setVisible] = useState(false);
+	const [instant, setInstant] = useState(false);
 
 	useEffect(() => {
 		const node = ref.current;
 		if (!node) return;
+
+		const rect = node.getBoundingClientRect();
+		const alreadyInView = rect.top < window.innerHeight - 80 && rect.bottom > 0;
+		if (alreadyInView) {
+			setInstant(true);
+			setVisible(true);
+			return;
+		}
 
 		const observer = new IntersectionObserver(
 			([entry]) => {
@@ -35,10 +44,10 @@ export function Reveal({
 	return (
 		<div
 			ref={ref}
-			className={`transition-all duration-700 ease-out ${
+			className={`${instant ? "" : "transition-all duration-700 ease-out"} ${
 				visible ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0"
 			} ${className}`}
-			style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+			style={delay && !instant ? { transitionDelay: `${delay}ms` } : undefined}
 		>
 			{children}
 		</div>

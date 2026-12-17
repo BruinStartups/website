@@ -12,7 +12,7 @@ export function Photo({
   className?: string;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-surface ${className}`}>
+    <div className={`relative overflow-hidden bg-panel ${className}`}>
       <Image
         src={`https://loremflickr.com/1200/900/${keywords}?lock=${lock}`}
         alt={alt}
