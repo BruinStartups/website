@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "title": "Design System: Bruin Startups",
+  "extensions": {
+    "colorMeta": {
+      "primary.orange": {
+        "role": "signal-mark",
+        "displayName": "Orange",
+        "canonical": "#f2600c",
+        "tonalRamp": ["#2e1304", "#4d1f06", "#7c3108", "#b0470b", "#f2600c", "#f68a4e", "#fab489", "#fddfc4"]
+      },
+      "primary.orange-deep": {
+        "role": "signal-text-fill",
+        "displayName": "Orange Deep",
+        "canonical": "#c94c08",
+        "tonalRamp": ["#270f03", "#3f1805", "#652707", "#8f3708", "#c94c08", "#e07539", "#eda475", "#f7d2b4"]
+      },
+      "primary.orange-darker": {
+        "role": "signal-hover",
+        "displayName": "Orange Darker",
+        "canonical": "#9e3d06",
+        "tonalRamp": ["#1f0c02", "#331404", "#532006", "#742d07", "#9e3d06", "#bc6333", "#dc9a70", "#f1cdb0"]
+      },
+      "neutral.paper": {
+        "role": "background",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1a1a18", "#3a3a37", "#5c5c58", "#8a8a84", "#bfbfb8", "#e5e5e0", "#f5f5f2", "#ffffff"]
+      },
+      "neutral.cream": {
+        "role": "secondary-panel",
+        "displayName": "Cream",
+        "canonical": "#faf6ee",
+        "tonalRamp": ["#2e2a1e", "#4f4834", "#7a6f4e", "#a69872", "#d1c6a3", "#eae2cf", "#f4efe1", "#faf6ee"]
+      },
+      "neutral.stone": {
+        "role": "unused-secondary",
+        "displayName": "Stone",
+        "canonical": "#f2ede1",
+        "tonalRamp": ["#2b271d", "#4a4433", "#73694e", "#9c8f6c", "#c1b596", "#dfd6c0", "#ecE5d6", "#f2ede1"]
+      },
+      "neutral.stone-deep": {
+        "role": "placeholder-fill",
+        "displayName": "Stone Deep",
+        "canonical": "#ebe4d4",
+        "tonalRamp": ["#27231a", "#443e2d", "#6a6245", "#92886a", "#b8af94", "#d6cfbb", "#e3dcc9", "#ebe4d4"]
+      },
+      "neutral.ink": {
+        "role": "text-primary",
+        "displayName": "Ink",
+        "canonical": "#141311",
+        "tonalRamp": ["#141311", "#242320", "#3a3834", "#55534c", "#6e6b60", "#9a9688", "#c7c3b5", "#ece9df"]
+      },
+      "neutral.ink-soft": {
+        "role": "text-secondary",
+        "displayName": "Ink Soft",
+        "canonical": "#55534c",
+        "tonalRamp": ["#141311", "#242320", "#3a3834", "#55534c", "#6e6b60", "#9a9688", "#c7c3b5", "#ece9df"]
+      },
+      "neutral.ink-faint": {
+        "role": "text-meta",
+        "displayName": "Ink Faint",
+        "canonical": "#6e6b60",
+        "tonalRamp": ["#141311", "#242320", "#3a3834", "#55534c", "#6e6b60", "#9a9688", "#c7c3b5", "#ece9df"]
+      }
+    },
+    "typographyMeta": {
+      "heading-lg": { "displayName": "Heading Large", "purpose": "Homepage H1 only." },
+      "heading-md": { "displayName": "Heading Medium", "purpose": "PageHeader H1 on interior pages and major section H2s." },
+      "title": { "displayName": "Title", "purpose": "Row and card titles: fact labels, FeatureList/Steps items, team names." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy, measure-capped." },
+      "label": { "displayName": "Label", "purpose": "Nav, footer, form labels, dt metadata, captions." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "fade-in-up", "value": "translateY(14px) -> translateY(0), opacity 0 -> 1, 0.7s cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "Entrance animation class .animate-fade-in-up." },
+      { "name": "button-press", "value": "scale(0.97) on :active, 0.1s ease", "purpose": "Global button active-press feedback." },
+      { "name": "color-transition", "value": "0.15s ease", "purpose": "Link/button/input color and border transitions." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default filled action: near-black fill, square corners, used for header/footer Apply and most in-page CTAs.",
+      "html": "<a class=\"ds-btn-primary\">Apply with your startup</a>",
+      "css": ".ds-btn-primary { display: inline-block; cursor: pointer; background: #141311; color: #ffffff; padding: 12px 24px; font-size: 14.5px; font-weight: 600; font-family: 'Archivo', system-ui, sans-serif; border: none; transition: background-color 0.15s ease; } .ds-btn-primary:hover { background: rgba(20,19,17,0.85); } .ds-btn-primary:focus-visible { outline: 2px solid #f2600c; outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "The one signature-action button per surface: orange-deep fill, reserved for the single most important CTA (homepage closing Apply now, form submit).",
+      "html": "<a class=\"ds-btn-accent\">Apply now</a>",
+      "css": ".ds-btn-accent { display: inline-block; cursor: pointer; background: #c94c08; color: #ffffff; padding: 12px 24px; font-size: 14.5px; font-weight: 600; font-family: 'Archivo', system-ui, sans-serif; border: none; transition: background-color 0.15s ease; } .ds-btn-accent:hover { background: #9e3d06; } .ds-btn-accent:focus-visible { outline: 2px solid #f2600c; outline-offset: 2px; } .ds-btn-accent:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Link Button",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Plain underlined text link, no fill — paired alongside a primary/accent button, never two filled buttons together.",
+      "html": "<a class=\"ds-btn-link\">See how it works</a>",
+      "css": ".ds-btn-link { cursor: pointer; color: #141311; text-decoration: underline; text-decoration-color: rgba(17,17,15,0.38); text-underline-offset: 4px; font-size: 14.5px; font-weight: 600; font-family: 'Archivo', system-ui, sans-serif; transition: color 0.15s ease; } .ds-btn-link:hover { color: #c94c08; text-decoration-color: #c94c08; } .ds-btn-link:focus-visible { outline: 2px solid #f2600c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Flat square-cornered input, label above, orange focus ring via box-shadow.",
+      "html": "<div><label class=\"ds-label\">Founder name</label><input class=\"ds-input\" placeholder=\"Jane Bruin\"/></div>",
+      "css": ".ds-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #55534c; font-family: 'Archivo', system-ui, sans-serif; } .ds-input { width: 100%; box-sizing: border-box; border: 1px solid rgba(17,17,15,0.38); background: #ffffff; padding: 12px 14px; font-size: 14px; color: #141311; font-family: 'Archivo', system-ui, sans-serif; transition: border-color 0.15s ease, box-shadow 0.15s ease; } .ds-input::placeholder { color: #6e6b60; } .ds-input:focus { outline: none; border-color: #f2600c; box-shadow: 0 0 0 3px rgba(242,96,12,0.18); }"
+    },
+    {
+      "name": "Hairline Row List",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The system's primary structural device: title + body rows divided by 1px hairlines, replacing any bordered card grid.",
+      "html": "<div class=\"ds-row-list\"><div class=\"ds-row\"><h3 class=\"ds-row-title\">Talent pipeline</h3><p class=\"ds-row-body\">Meet UCLA's most ambitious builders.</p></div></div>",
+      "css": ".ds-row-list { border-top: 1px solid rgba(17,17,15,0.14); border-bottom: 1px solid rgba(17,17,15,0.14); } .ds-row { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 24px 0; border-bottom: 1px solid rgba(17,17,15,0.14); } .ds-row:last-child { border-bottom: none; } .ds-row-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #141311; font-family: 'Archivo', system-ui, sans-serif; } .ds-row-body { max-width: 560px; font-size: 14.5px; line-height: 1.6; color: #55534c; font-family: 'Archivo', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Steps Numeral",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Zero-padded arabic numeral marker preceding an ordered step; the sole legitimate exception to the no-decoration rule because it labels a real sequence.",
+      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><span class=\"ds-step-num\">01</span><div><h3 class=\"ds-step-title\">Apply</h3><p class=\"ds-step-body\">Tell us about your team and what you're building.</p></div></li></ol>",
+      "css": ".ds-steps { border-top: 1px solid rgba(17,17,15,0.14); border-bottom: 1px solid rgba(17,17,15,0.14); list-style: none; margin: 0; padding: 0; } .ds-step { display: flex; gap: 40px; padding: 28px 0; border-bottom: 1px solid rgba(17,17,15,0.14); } .ds-step:last-child { border-bottom: none; } .ds-step-num { flex: none; width: 32px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: #c94c08; font-family: 'Archivo', system-ui, sans-serif; } .ds-step-title { margin: 0 0 8px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: #141311; font-family: 'Archivo', system-ui, sans-serif; } .ds-step-body { max-width: 560px; font-size: 14.5px; line-height: 1.6; color: #55534c; font-family: 'Archivo', system-ui, sans-serif; margin: 0; }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Sticky, blurred-paper header with a solid orange identity square beside a plain-text wordmark; no logo image anywhere.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-wordmark\"><span class=\"ds-mark\"></span><span class=\"ds-wordmark-text\">Bruin Startups</span></div></header>",
+      "css": ".ds-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(17,17,15,0.14); background: rgba(255,255,255,0.95); backdrop-filter: blur(4px); } .ds-wordmark { display: flex; align-items: center; gap: 10px; padding: 16px 24px; } .ds-mark { width: 14px; height: 14px; flex: none; background: #f2600c; } .ds-wordmark-text { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #141311; font-family: 'Archivo', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Placeholder Image",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Flat stone-deep fill with a bottom-left caption, used only where real photography is not yet on hand.",
+      "html": "<div class=\"ds-placeholder\"><span class=\"ds-placeholder-label\">headshot</span></div>",
+      "css": ".ds-placeholder { display: flex; align-items: flex-end; border: 1px solid rgba(17,17,15,0.14); background: #ebe4d4; padding: 12px; aspect-ratio: 1 / 1; } .ds-placeholder-label { font-size: 11px; color: #6e6b60; font-family: 'Archivo', system-ui, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Working Memo",
+    "overview": "Bruin Startups presents itself the way an operating memo presents a real program: facts first, in plain Archivo type, on white paper, with exactly one color reserved for the single thing that matters most on each page. The direction was pinned directly by the user — \"redesign the website. be like YC's website\" — not rolled or derived from a concept seed, and elaborated in their own words as \"minimal, utilitarian, information-dense, black text on white/cream, bright orange accent, plain sans-serif, simple tables and lists, little to no decoration or gradients.\" This replaces the prior dark \"Institutional Arcade\" navy/gold theme in full; nothing from that system's colors, serif display face, pill buttons, or arch motif carries forward. The system earns trust through density and plain speech, not hero drama. It refuses a serif display headline, the warm cream-as-primary-ground choice of the old theme, pill-shaped buttons, arch-framed photography, and soft same-size fact-card grids — a UCLA founder should land, read the page as a serious operator-run program, scan the facts in seconds, and be able to apply within the first minute. No image is allowed to compete with the first viewport on any page; campus photography (Royce Hall arcade, Anderson School) is retained but demoted to inline or closing-band scale, never a hero.",
+    "keyCharacteristics": [
+      "Pure white primary ground (--paper) with a warm cream secondary panel tone (--cream) reserved for alternating sections, never the primary ground.",
+      "Near-black ink text (--ink, not pure #000) — one text color doing the primary-copy job, not a near-black/gray template gradient.",
+      "One committed signal-orange accent family, deliberately split across three values by role rather than one flat hex: a bright, non-text --orange for small identity marks and focus states, and a darkened --orange-deep/--orange-darker pair for the one place orange carries text (the signature accent button).",
+      "Archivo alone, at every weight and role — no display serif, no second typeface anywhere in the system.",
+      "Zero border-radius anywhere: every corner is square, including buttons — a deliberate, total break from the previous theme's pill-button and arch-frame conventions.",
+      "Black hairlines (--line, --line-strong) divide dense rows throughout the site; there is no bordered or shadowed card component anywhere in the codebase."
+    ],
+    "rules": [
+      { "name": "The One Signal, Split by Role Rule", "body": "Orange carries exactly one job system-wide — the single most important thing on a surface — but is split into three values so that job never breaks contrast: --orange marks small non-text identity elements, --orange-deep is the only value permitted to sit under text (the signature accent button, the Steps numerals), and --orange-darker is its hover state only. No surface should introduce a fourth orange value or use --orange as a text or button-fill color.", "section": "colors" },
+      { "name": "The Hairline, Not a Card Rule", "body": "Every repeated-row pattern in the system — the homepage fact row, Steps, the Program \"what you get\" dl, the Sponsors \"at a glance\" dl, the Apply \"after applying\" dl, and FeatureList — uses a 1px --line divider between rows instead of a bordered or shadowed card. No bordered-card component exists anywhere in the codebase; none should be introduced.", "section": "colors" }
+    ],
+    "dos": [
+      "Do use a 1px --line hairline to separate repeated items (facts, steps, dl rows, footer nav) instead of a bordered or shadowed card.",
+      "Do keep every corner square — zero border-radius, including on buttons.",
+      "Do reserve --orange for small non-text marks only (identity squares, focus ring, selection) and route any text-bearing or button-fill use through --orange-deep/--orange-darker.",
+      "Do cap body copy measure (max-w-[440px]–max-w-[560px]) rather than letting it run full container width.",
+      "Do use the zero-padded numeral marker (components/steps.tsx) only when the content is a real ordered sequence — this is numbering, not decoration.",
+      "Do keep --cream to alternating secondary panels; the default page ground is always --paper."
+    ],
+    "donts": [
+      "Don't introduce a serif display face or any second typeface — Archivo carries every role, headings included.",
+      "Don't reintroduce a pill-shaped button or an arch-framed image; both were deliberate, total removals from the previous theme.",
+      "Don't place a decorative kicker or eyebrow mark above a label for visual rhythm — none exists in the shipped system.",
+      "Don't build a same-size bordered card grid to stand in for an ordered or hierarchical list; use the hairline-divided row pattern (FeatureList, the fact row, the various dl tables) instead.",
+      "Don't let an image compete with the first viewport on any page; photography runs at moderate inline scale or as a closing full-bleed band with a dark ink overlay, never as a hero.",
+      "Don't fabricate portfolio companies, sponsor logos, or demo-day outcomes to fill a visual slot — PRODUCT.md records this as the founding cohort with no alumni yet; use PlaceholderImage or an honest \"hasn't run one yet\" statement instead."
+    ]
+  }
+}

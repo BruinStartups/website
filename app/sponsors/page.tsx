@@ -1,63 +1,99 @@
-import { Hero } from "@/components/hero";
-import { Reveal } from "@/components/reveal";
-import { basePath } from "@/lib/base-path";
+import { Button } from "@/components/button";
+import { DotArt } from "@/components/dot-art";
+import { DotGrid } from "@/components/dot-grid";
+import { PageHeader } from "@/components/page-header";
+import { PointList, type PointIcon } from "@/components/point-list";
 
 const whyPartner = [
 	{
 		title: "Talent pipeline",
-		body: "Connect with UCLA's most driven students across engineering, business, and design ahead of recruiting season.",
+		points: [
+			{ icon: "users", text: "Meet UCLA's top builders" },
+			{ icon: "calendar", text: "Before recruiting season" },
+			{ icon: "chat", text: "Engineering, business, design" },
+		] as { icon: PointIcon; text: string }[],
+		art: "people" as const,
+		tone: "bg-stone text-ink",
+		dark: false,
 	},
 	{
 		title: "Brand visibility",
-		body: "Your name in front of an audience of founders and builders at every workshop, showcase, and speaker event.",
+		points: [
+			{ icon: "users", text: "In front of every founder" },
+			{ icon: "chat", text: "Workshops and mentor sessions" },
+			{ icon: "stage", text: "Demo day" },
+		] as { icon: PointIcon; text: string }[],
+		art: "beam" as const,
+		tone: "bg-blue-deep text-paper",
+		dark: true,
 	},
 	{
-		title: "Community goodwill",
-		body: "Support hands-on entrepreneurship education and give back to the next generation of company builders.",
+		title: "Fund the SAFEs",
+		points: [
+			{ icon: "coin", text: "A small SAFE for each team" },
+			{ icon: "doc", text: "Founder-friendly terms" },
+			{ icon: "flag", text: "Every cohort" },
+		] as { icon: PointIcon; text: string }[],
+		art: "coins" as const,
+		tone: "bg-ink text-paper",
+		dark: true,
 	},
 ];
 
 export default function Sponsors() {
 	return (
 		<>
-			<Hero
-				image={{
-					src: `${basePath}/ucla-anderson.jpg`,
-					alt: "UCLA Anderson School of Management",
-				}}
-				heading="Partner with us"
-			/>
+			<PageHeader heading="Partner with us" />
 
-			<section className="mx-auto max-w-[1280px] px-6 py-16 sm:px-10 sm:py-24">
-				<Reveal>
-					<div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-						<p className="max-w-[640px] text-[17px] leading-relaxed text-ink-soft">
-							Bruin Startups partners with companies, VC firms, and alumni
-							to bring resources, mentorship, and opportunity to
-							UCLA&apos;s community of founders and builders. Partnering
-							puts your brand in front of a highly engaged,
-							entrepreneurial student audience.
-						</p>
-						<a
+			<section className="grid lg:grid-cols-3">
+				{whyPartner.map((item, idx) => (
+					<article
+						key={item.title}
+						className={`relative flex min-h-[460px] flex-col justify-between gap-16 overflow-hidden p-10 sm:min-h-[520px] sm:p-14 lg:min-h-[640px] ${item.tone}`}
+					>
+						<div
+							className="pointer-events-none absolute inset-0"
+							style={{
+								maskImage:
+									"linear-gradient(to bottom, black 30%, rgba(0,0,0,0.3) 80%)",
+								WebkitMaskImage:
+									"linear-gradient(to bottom, black 30%, rgba(0,0,0,0.3) 80%)",
+							}}
+						>
+							<DotGrid dark={item.dark} seed={idx * 4 + 17} />
+						</div>
+						<DotArt
+							variant={item.art}
+							light={item.dark}
+							scale={1}
+							className="relative h-auto"
+						/>
+						<div className="relative">
+							<h2 className="font-serif text-[40px] leading-[1.05] sm:text-[52px] lg:min-h-[1.05em]">
+								{item.title}
+							</h2>
+							<PointList points={item.points} dark={item.dark} />
+						</div>
+					</article>
+				))}
+			</section>
+
+			<section className="relative overflow-hidden bg-blue-deep text-paper">
+				<DotGrid dark seed={61} deadZone />
+				<div className="relative mx-auto flex min-h-[70svh] max-w-[900px] flex-col items-center justify-center px-6 py-28 text-center sm:px-10">
+					<h2 className="text-balance font-serif text-[48px] leading-[1.04] sm:text-[88px]">
+						Let&rsquo;s talk.
+					</h2>
+					<div className="mt-10 sm:mt-14">
+						<Button
 							href="mailto:partnerships@bruinstartups.org"
-							className="inline-block flex-none cursor-pointer bg-accent px-6.5 py-3.5 text-[14.5px] font-semibold text-paper transition-opacity hover:opacity-85"
+							variant="invert"
+							size="lg"
 						>
 							Start a conversation
-						</a>
+						</Button>
 					</div>
-					<div className="grid grid-cols-1 gap-x-8 gap-y-9 border-t border-line pt-10 sm:grid-cols-3">
-						{whyPartner.map((o) => (
-							<div key={o.title}>
-								<h3 className="mb-2 text-[16.5px] font-display font-medium tracking-tight text-ink">
-									{o.title}
-								</h3>
-								<p className="text-sm leading-relaxed text-ink-soft">
-									{o.body}
-								</p>
-							</div>
-						))}
-					</div>
-				</Reveal>
+				</div>
 			</section>
 		</>
 	);
