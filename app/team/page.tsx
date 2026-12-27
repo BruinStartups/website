@@ -15,7 +15,7 @@ const team = [
 	{
 		name: "Rizwaan Bana",
 		role: "Executive Vice President",
-		bio: "Works with the president and keeps the program running day to day.",
+		bio: "Works with the president, keeps the program running day to day, and maintains the website.",
 		linkedin: "https://linkedin.com/in/rizwaanbana",
 		website: "https://rizwaan.dev",
 		photo: "/team/rizwaan-bana.jpg",
@@ -23,7 +23,7 @@ const team = [
 	{
 		name: "Sampath Kalagarla",
 		role: "Vice President of Technology",
-		bio: "Builds and maintains the tools and website behind the program.",
+		bio: "Builds and maintains the internal tools behind the program.",
 		linkedin: "https://www.linkedin.com/in/sampath-kalagarla/",
 		photo: "/team/sampath-kalagarla.jpg",
 	},

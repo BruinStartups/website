@@ -408,7 +408,7 @@ export function ApplyFlow() {
 						<h2 className="text-balance font-serif text-[44px] leading-[1.02] text-ink sm:text-[72px]">
 							Thank you{answers.name?.trim() ? `, ${answers.name.trim().split(/\s+/)[0]}` : ""}.
 						</h2>
-						<Button href="/" variant="primary" size="lg" className="mt-10">
+						<Button href="/" variant="primary" size="lg" className="mt-10 self-center lg:self-start">
 							Back to home
 						</Button>
 					</div>
